@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Runner Otomatis 13 Level - Boksi CSS Layout</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .test-suite-box {
+      max-width: 950px;
+      margin: 32px auto;
+      background: var(--kertas-panel);
+      border: 2px solid var(--garis);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .test-suite-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--garis);
+    }
+    .badge-test-summary {
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+      font-family: var(--font-code);
+      font-size: 0.95rem;
+    }
+    .badge-pass { background-color: var(--hijau-bg); color: var(--hijau); border: 1px solid var(--hijau); }
+    .badge-fail { background-color: var(--merah-bg); color: var(--merah); border: 1px solid var(--merah); }
+    .test-entry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--garis-halus);
+      font-size: 0.95rem;
+    }
+    .test-entry-row:last-child { border-bottom: none; }
+    .entry-status {
+      font-weight: 800;
+      font-family: var(--font-code);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .entry-status.pass { color: var(--hijau); }
+    .entry-status.fail { color: var(--merah); }
+  </style>
+</head>
+<body>
+
+  <div class="test-suite-box">
+    <div class="test-suite-head">
+      <div>
+        <h1 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--kuning);">
+          Test Runner Otomatis Validator Boksi
+        </h1>
+        <p style="color: var(--tinta-muted); font-size: 0.9rem;">
+          Menguji solusi[] tiap level dan menolak salah[] via perbandingan getBoundingClientRect.
+        </p>
+      </div>
+      <div id="test-summary-badge" class="badge-test-summary badge-pass">
+        Menjalankan 13 Level...
+      </div>
+    </div>
+
+    <div id="test-results-list">
+      <!-- Hasil pengujian dimuat di sini -->
+    </div>
+
+    <!-- Hidden Iframe untuk Lingkungan Uji Terisolasi -->
+    <iframe id="test-ref-iframe" title="Acuan geometri uji" tabindex="-1" aria-hidden="true" style="visibility:hidden; width:1000px; height:800px; position:absolute; left:-9999px; top:-9999px; border:0;" sandbox="allow-same-origin"></iframe>
+    <div id="test-live-container" style="display:none;"></div>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/engine.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const iframe = document.getElementById("test-ref-iframe");
+      const listContainer = document.getElementById("test-results-list");
+      const summaryBadge = document.getElementById("test-summary-badge");
+
+      BoksiEngine.Evaluator.init(iframe);
+
+      let totalLevelsPassed = 0;
+      let totalChecksPassed = 0;
+      let totalChecksFailed = 0;
+      let rowsHtml = "";
+
+      function runLevelTest(levelIndex) {
+        if (levelIndex >= BOKSI_LEVELS.length) {
+          // Seluruh level telah selesai diuji
+          listContainer.innerHTML = rowsHtml;
+          if (totalLevelsPassed === 13 && totalChecksFailed === 0) {
+            summaryBadge.className = "badge-test-summary badge-pass";
+            summaryBadge.textContent = "13 / 13 Level Lolos Sempurna (100%)";
+          } else {
+            summaryBadge.className = "badge-test-summary badge-fail";
+            summaryBadge.textContent = `${totalLevelsPassed}/13 Lolos, ${totalChecksFailed} Gagal`;
+          }
+
+          window.testReport = {
+            totalLevels: BOKSI_LEVELS.length,
+            levelsPassed: totalLevelsPassed,
+            checksPassed: totalChecksPassed,
+            checksFailed: totalChecksFailed
+          };
+          return;
+        }
+
+        const lvl = BOKSI_LEVELS[levelIndex];
+
+        // 1. Hitung siluet target untuk level ini
+        BoksiEngine.Evaluator.computeTargetSilhouettes(lvl, function(targets) {
+          // Bangun wadah pengujian sementara di memori DOM
+          const testContainer = document.createElement("div");
+          testContainer.id = "test-cont-" + lvl.id;
+          testContainer.style.cssText = lvl.container.initialStyle;
+          testContainer.className = "stage-interactive-area container";
+          const pembungkus = document.createElement("div");
+          pembungkus.style.width = "800px";
+          pembungkus.appendChild(testContainer);
+          document.body.appendChild(pembungkus);
+
+          let charsHtml = "";
+          lvl.characters.forEach(c => {
+            charsHtml += `<div id="${c.id}" class="char-box" style="${c.style || ''}"><svg class="char-face" viewBox="0 0 40 40"></svg><span class="char-name">${c.name}</span></div>`;
+          });
+          testContainer.innerHTML = charsHtml;
+
+          // A. Uji Solusi Benar
+          BoksiEngine.Evaluator.applyRules(testContainer, lvl, lvl.solusi[0].rules);
+
+          const isSolMatch = BoksiEngine.Evaluator.checkMatch(testContainer, targets);
+          if (isSolMatch) totalChecksPassed++;
+          else totalChecksFailed++;
+
+          // B. Uji Penolakan Salah (Negative Testing)
+          let allNegativeRejected = true;
+          lvl.salah.forEach(badSol => {
+            BoksiEngine.Evaluator.applyRules(testContainer, lvl, badSol.rules);
+
+            const isBadMatch = BoksiEngine.Evaluator.checkMatch(testContainer, targets);
+            if (isBadMatch) {
+              allNegativeRejected = false;
+              totalChecksFailed++;
+            } else {
+              totalChecksPassed++;
+            }
+          });
+
+          const levelPassed = isSolMatch && allNegativeRejected;
+          if (levelPassed) totalLevelsPassed++;
+
+          rowsHtml += `
+            <div class="test-entry-row">
+              <div>
+                <strong>Level ${lvl.id}: ${lvl.title}</strong>
+                <div style="font-family:var(--font-code); font-size:0.8rem; color:var(--tinta-muted);">
+                  Sintaks: ${lvl.syntax} | Solusi: ${isSolMatch ? '✓ Lolos' : '✗ Gagal'} | Salah: ${allNegativeRejected ? '✓ Ditolak' : '✗ Lolos'}
+                </div>
+              </div>
+              <div class="entry-status ${levelPassed ? 'pass' : 'fail'}">
+                ${levelPassed ? 'LOLOS (PASS)' : 'GAGAL (FAIL)'}
+              </div>
+            </div>
+          `;
+
+          // Bersihkan wadah uji
+          pembungkus.remove();
+
+          // Lanjut ke level berikutnya
+          setTimeout(() => {
+            runLevelTest(levelIndex + 1);
+          }, 30);
+        }, 800);
+      }
+
+      // Mulai pengujian dari Level 1
+      runLevelTest(0);
+    });
+  </script>
+</body>
+</html>

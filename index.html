@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeBrick | Belajar layout CSS</title>
+  <!-- Pasang tema sebelum halaman digambar agar tidak berkedip -->
+  <script>try{if(localStorage.getItem("codebrick_theme")==="dark")document.documentElement.classList.add("theme-dark")}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Kumpulan ikon SVG (dipakai ulang lewat <use>) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 15 14"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.6 22 9.3 16.8 14 18.2 21 12 17.5 5.8 21 7.2 14 2 9.3 8.9 8.6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3"/><path d="M5 4h14l-3.5 4.5L19 13H5z"/></symbol>
+    <symbol id="i-b-display" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></symbol>
+    <symbol id="i-b-position" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
+    <symbol id="i-b-flexbox" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="12" height="4" rx="1"/><rect x="3" y="16" width="15" height="4" rx="1"/></symbol>
+    <symbol id="i-b-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-b-gabungan" viewBox="0 0 24 24"><path d="M3 19l2-11 5 4 2-8 2 8 5-4 2 11z"/></symbol>
+  </svg>
+
+  <header class="site-header no-print">
+    <div class="nav-inner">
+      <a href="#landing" class="brand-wrapper" aria-label="CodeBrick, ke beranda">
+        <span class="brand-icon" id="nav-brand-logo" aria-hidden="true"></span>
+        <span class="brand-text">CodeBrick</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#map" class="nav-link" data-screen="map">Peta level</a>
+        <a href="#summary" class="nav-link" data-screen="summary">Rekap</a>
+      </nav>
+      <div class="menu-wrap">
+        <button id="menu-btn" class="menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-panel"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div id="menu-panel" class="menu-panel" role="group" aria-label="Menu">
+          <div class="menu-links">
+            <div class="menu-label">Navigasi</div>
+            <a href="#map" class="menu-item"><svg class="icon"><use href="#i-map"/></svg><span>Peta level</span></a>
+            <a href="#summary" class="menu-item"><svg class="icon"><use href="#i-chart"/></svg><span>Rekap</span></a>
+            <hr class="menu-sep">
+          </div>
+          <div class="menu-label">Pengaturan</div>
+          <button id="btn-theme-toggle" class="menu-item" role="switch" aria-checked="false"><svg class="icon"><use href="#i-moon"/></svg><span>Tema gelap</span><span class="switch" aria-hidden="true"></span></button>
+          <a href="#char-select" class="menu-item"><svg class="icon"><use href="#i-user"/></svg><span>Tampilan karakter</span></a>
+          <hr class="menu-sep">
+          <button id="btn-reset-progress" class="menu-item danger"><svg class="icon"><use href="#i-trash"/></svg><span>Reset progres</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- LAYAR 1: BERANDA -->
+    <section id="screen-landing" class="screen-view active">
+      <div class="hero">
+        <div>
+          <h1 class="landing-title">Belajar layout CSS dengan menggeser kubus</h1>
+          <p class="landing-subtitle">Tulis aturan CSS di editor, lalu lihat Boksi bergeser di panggung. Cocokkan posisinya dengan siluet. Ada 13 level, dari display sampai Grid.</p>
+          <button id="landing-btn-start" class="btn btn-primary btn-lg"><span>Mulai</span><svg class="icon"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <div class="demo-target"></div>
+          <div class="char-box boksi demo-boksi">
+            <svg class="char-face" viewBox="0 0 40 40"><rect x="11" y="14" width="5" height="7" rx="2" fill="#713f12"/><rect x="24" y="14" width="5" height="7" rx="2" fill="#713f12"/><path d="M15 25 Q20 31 25 25" stroke="#713f12" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-block" aria-labelledby="judul-cara">
+        <h2 class="section-title" id="judul-cara">Cara bermain</h2>
+        <p class="section-lead">Empat langkah di setiap level.</p>
+        <ol class="steps-row">
+          <li class="step-card"><h3>Buka level</h3><p>Pilih level di peta. Level berikutnya terbuka setelah level sebelumnya selesai.</p></li>
+          <li class="step-card"><h3>Baca siluet</h3><p>Siluet putus-putus di panggung menandai posisi tujuan Boksi.</p></li>
+          <li class="step-card"><h3>Tulis CSS</h3><p>Ketik aturan di editor. Boksi bergeser setiap kali kode berubah. Panduan ada di atas editor.</p></li>
+          <li class="step-card"><h3>Tekan Periksa</h3><p>Jika posisi Boksi sama dengan siluet, level selesai. Jika belum, ubah kode dan coba lagi.</p></li>
+        </ol>
+      </section>
+
+      <section class="section-block" aria-labelledby="judul-materi">
+        <h2 class="section-title" id="judul-materi">Isi materi</h2>
+        <p class="section-lead">13 level dalam lima topik.</p>
+        <div class="materi-grid" id="landing-materi"></div>
+      </section>
+    </section>
+
+    <!-- LAYAR 2: PILIH KARAKTER -->
+    <section id="screen-char-select" class="screen-view">
+      <div class="screen-head">
+        <h2>Pilih tampilan Boksi</h2>
+        <p>Fungsinya sama di semua tampilan.</p>
+      </div>
+      <div class="char-select-grid" role="group" aria-label="Tampilan karakter">
+        <button type="button" class="char-option-card selected" data-skin="classic" aria-pressed="true"><span class="char-avatar-holder"></span><strong>Boksi klasik</strong><span>Kubus kuning polos.</span></button>
+        <button type="button" class="char-option-card" data-skin="helmet" aria-pressed="false"><span class="char-avatar-holder"></span><strong>Boksi helm proyek</strong><span>Kubus dengan helm oranye.</span></button>
+        <button type="button" class="char-option-card" data-skin="glasses" aria-pressed="false"><span class="char-avatar-holder"></span><strong>Boksi kacamata</strong><span>Kubus dengan kacamata bulat.</span></button>
+      </div>
+      <div class="screen-actions" style="text-align:left">
+        <button id="char-btn-confirm" class="btn btn-primary btn-lg"><span>Lanjut ke peta</span><svg class="icon"><use href="#i-next"/></svg></button>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: PETA -->
+    <section id="screen-map" class="screen-view">
+      <div class="screen-head row">
+        <div>
+          <h2>Peta level</h2>
+          <p id="map-story" class="muted">Boksi tersesat di hutan layout. Antar dia ke Menara Layout lewat lima bab.</p>
+          <p id="map-progress-text">0 dari 13 level selesai</p>
+        </div>
+        <div class="head-actions">
+          <a href="#landing" id="map-btn-home" class="btn"><svg class="icon"><use href="#i-back"/></svg><span>Beranda</span></a>
+          <button id="map-btn-summary" class="btn"><svg class="icon"><use href="#i-chart"/></svg><span>Rekap</span></button>
+        </div>
+      </div>
+      <div class="map-canvas-container">
+        <svg class="map-scene" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <defs><symbol id="pohon" viewBox="0 0 48 80"><path d="M24 0 L38 26 H30 L44 50 H33 L48 74 H0 L15 50 H4 L18 26 H10 Z"/><rect x="21" y="74" width="6" height="6"/></symbol></defs>
+          <circle class="scene-sun" cx="772" cy="222" r="34"/>
+          <g class="scene-cloud"><ellipse cx="120" cy="232" rx="46" ry="15"/><ellipse cx="150" cy="220" rx="30" ry="15"/><ellipse cx="92" cy="224" rx="26" ry="11"/></g>
+          <g class="scene-cloud"><ellipse cx="400" cy="250" rx="38" ry="12"/><ellipse cx="422" cy="240" rx="24" ry="12"/></g>
+          <path class="scene-hill" d="M0 330 Q120 270 260 320 T520 310 T800 296 V420 H0Z"/>
+          <path class="scene-hill" d="M0 382 Q180 342 360 376 T800 360 V420 H0Z"/>
+          <use class="scene-tree" href="#pohon" x="20" y="320" width="54" height="90"/><use class="scene-tree" href="#pohon" x="70" y="334" width="42" height="70"/><use class="scene-tree" href="#pohon" x="130" y="312" width="60" height="100"/><use class="scene-tree" href="#pohon" x="200" y="336" width="38" height="64"/><use class="scene-tree" href="#pohon" x="255" y="324" width="50" height="84"/><use class="scene-tree" href="#pohon" x="330" y="330" width="43" height="72"/><use class="scene-tree" href="#pohon" x="410" y="318" width="58" height="96"/><use class="scene-tree" href="#pohon" x="470" y="338" width="36" height="60"/><use class="scene-tree" href="#pohon" x="540" y="322" width="53" height="88"/><use class="scene-tree" href="#pohon" x="610" y="328" width="46" height="76"/><use class="scene-tree" href="#pohon" x="670" y="312" width="60" height="100"/><use class="scene-tree" href="#pohon" x="735" y="334" width="40" height="66"/><use class="scene-tree" href="#pohon" x="780" y="328" width="48" height="80"/>
+        </svg>
+        <div id="map-track-container" class="map-track"></div>
+      </div>
+      <div class="map-next">
+        <div><span class="muted" id="map-next-label">Berikutnya</span><strong id="map-next-title"></strong></div>
+        <button id="map-btn-continue" class="btn btn-primary btn-lg"><span>Mulai</span><svg class="icon"><use href="#i-next"/></svg></button>
+      </div>
+      <section class="lencana" aria-labelledby="judul-lencana">
+        <h3 id="judul-lencana">Lencana</h3>
+        <ul class="badge-list" id="map-badges"></ul>
+      </section>
+    </section>
+
+    <!-- LAYAR 4: LEVEL -->
+    <section id="screen-game" class="screen-view">
+      <div class="level-top-bar">
+        <button id="game-btn-back-map" class="btn" title="Kembali ke peta"><svg class="icon"><use href="#i-back"/></svg><span>Peta</span></button>
+        <div class="level-title-group">
+          <span id="game-level-badge" class="level-badge">Level 1 dari 13</span>
+          <h2 id="game-level-title"></h2>
+        </div>
+        <div class="level-stats">
+          <span class="stat" title="Waktu"><svg class="icon"><use href="#i-clock"/></svg><span id="game-timer-display">00:00</span></span>
+          <span id="game-attempt-display" class="stat">Percobaan 0</span>
+        </div>
+        <button id="game-btn-lesson" class="btn"><svg class="icon"><use href="#i-book"/></svg><span>Baca materi</span></button>
+      </div>
+
+      <div class="level-workspace-layout">
+        <div class="drafting-stage-container" id="game-stage-container">
+          <div class="ruler-corner" aria-hidden="true">px</div>
+          <div class="stage-ruler-top" aria-hidden="true"></div>
+          <div class="stage-ruler-left" aria-hidden="true"></div>
+          <div class="stage-interactive-area" id="game-interactive-area"></div>
+        </div>
+
+        <div class="panduan-area" id="game-guide-area"></div>
+
+        <div class="rule-builder-panel">
+          <div id="game-rule-builder-area"></div>
+          <div class="panel-foot">
+            <button id="game-btn-check" class="btn btn-primary btn-lg btn-block"><svg class="icon"><use href="#i-check"/></svg><span>Periksa</span></button>
+            <div id="game-eval-banner" class="eval-status-banner" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 5: REKAP -->
+    <section id="screen-summary" class="screen-view">
+      <div class="sheet">
+        <div class="screen-head row">
+          <div>
+            <h2>Rekap pengerjaan</h2>
+            <p>Waktu dan jumlah percobaan tiap level.</p>
+          </div>
+          <div class="head-actions">
+            <button id="summary-btn-copy" class="btn btn-primary"><svg class="icon"><use href="#i-copy"/></svg><span>Salin ringkasan</span></button>
+            <button id="summary-btn-back-map" class="btn">Kembali ke peta</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead><tr><th>Level</th><th>Topik</th><th>Sintaks</th><th>Status</th><th>Bintang</th><th>Waktu</th><th>Percobaan</th></tr></thead>
+            <tbody id="summary-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 6: SERTIFIKAT -->
+    <section id="screen-certificate" class="screen-view">
+      <div class="cert-actions no-print">
+        <button id="cert-btn-print" class="btn btn-primary btn-lg"><svg class="icon"><use href="#i-print"/></svg><span>Cetak sertifikat</span></button>
+        <button id="cert-btn-back-map" class="btn btn-lg">Kembali ke peta</button>
+      </div>
+      <div class="certificate-wrapper" id="certificate-wrapper">
+        <p class="cert-kicker">Sertifikat penyelesaian</p>
+        <h1 class="certificate-title">CodeBrick: tata letak CSS</h1>
+        <p style="margin:0 auto">Diberikan kepada</p>
+        <input type="text" id="cert-name-input" class="certificate-name-input" placeholder="Ketik nama (opsional)" aria-label="Nama penerima (opsional)" autocomplete="off">
+        <p class="cert-desc" style="margin-left:auto;margin-right:auto">Telah menyelesaikan 13 tantangan tata letak CSS: display, position, Flexbox, dan Grid.</p>
+        <ul class="certificate-zones-grid" id="cert-zones"></ul>
+        <div class="certificate-footer">
+          <div><span>Tanggal</span><strong id="cert-date"></strong></div>
+          <div><span>Kode verifikasi</span><strong id="cert-code"></strong></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dialog materi -->
+  <div id="modal-lesson" class="modal-backdrop">
+    <div class="modal-blueprint-card" role="dialog" aria-modal="true" aria-labelledby="modal-lesson-title">
+      <div class="modal-head">
+        <h3 id="modal-lesson-title">Materi singkat</h3>
+        <button id="modal-lesson-close" class="btn" aria-label="Tutup materi"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="lesson-section"><h4>1. Apa ini?</h4><p id="modal-lesson-what"></p></div>
+        <div class="lesson-section"><h4>2. Cara kerja</h4><p id="modal-lesson-how"></p></div>
+        <div class="lesson-section warn"><h4>3. Awas, mirip!</h4><p id="modal-lesson-warning"></p></div>
+      </div>
+      <div class="modal-foot"><button id="modal-lesson-ok" class="btn btn-primary">Kembali ke level</button></div>
+    </div>
+  </div>
+
+  <!-- Dialog level selesai -->
+  <div id="modal-congrats" class="modal-backdrop">
+    <div class="modal-blueprint-card center" role="dialog" aria-modal="true" aria-labelledby="modal-congrats-title">
+      <div class="modal-head"><h3 id="modal-congrats-title">Level selesai</h3></div>
+      <div class="modal-body">
+        <div class="selebrasi-boksi" id="modal-congrats-boksi" aria-hidden="true"></div>
+        <div id="modal-congrats-stars"></div>
+        <p id="modal-congrats-message" style="margin:0 auto"></p>
+        <p id="modal-congrats-badge" class="badge-note" style="margin:var(--space-3) auto 0" hidden></p>
+      </div>
+      <div class="modal-foot"><button id="modal-congrats-next" class="btn btn-primary btn-lg">Kembali ke peta</button></div>
+    </div>
+  </div>
+
+  <div id="toast-region" aria-live="polite"></div>
+
+  <!-- Iframe acuan: disembunyikan di luar layar (bukan display:none) agar layout tetap dihitung -->
+  <iframe id="hidden-ref-iframe" title="Acuan geometri (tersembunyi)" tabindex="-1" aria-hidden="true" style="visibility:hidden; width:1000px; height:800px; position:absolute; left:-9999px; top:-9999px; border:0;" sandbox="allow-same-origin"></iframe>
+
+  <script src="js/levels.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
